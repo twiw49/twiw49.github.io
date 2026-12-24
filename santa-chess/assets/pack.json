@@ -1,0 +1,1337 @@
+{
+"audio/voice/a1.mp3": [
+"audio/n3_a.mp3",
+0,
+32877
+],
+"audio/voice/a2.mp3": [
+"audio/n3_a.mp3",
+32877,
+35901
+],
+"audio/voice/a3.mp3": [
+"audio/n3_a.mp3",
+68778,
+30501
+],
+"audio/voice/a4.mp3": [
+"audio/n3_a.mp3",
+99279,
+23373
+],
+"audio/voice/a4b.mp3": [
+"audio/n3_a.mp3",
+122652,
+12357
+],
+"audio/voice/a4c.mp3": [
+"audio/n3_a.mp3",
+135009,
+25965
+],
+"audio/voice/a5.mp3": [
+"audio/n3_a.mp3",
+160974,
+44325
+],
+"audio/voice/a6.mp3": [
+"audio/n3_a.mp3",
+205299,
+29853
+],
+"audio/voice/b1.mp3": [
+"audio/n3_b.mp3",
+0,
+27909
+],
+"audio/voice/b2.mp3": [
+"audio/n3_b.mp3",
+27909,
+47781
+],
+"audio/voice/b3.mp3": [
+"audio/n3_b.mp3",
+75690,
+36765
+],
+"audio/voice/b4.mp3": [
+"audio/n3_b.mp3",
+112455,
+12573
+],
+"audio/voice/b5.mp3": [
+"audio/n3_b.mp3",
+125028,
+16893
+],
+"audio/voice/c1.mp3": [
+"audio/n3_c.mp3",
+0,
+46917
+],
+"audio/voice/c2.mp3": [
+"audio/n3_c.mp3",
+46917,
+21645
+],
+"audio/voice/c2b.mp3": [
+"audio/n3_c.mp3",
+68562,
+13653
+],
+"audio/voice/c3.mp3": [
+"audio/n3_c.mp3",
+82215,
+43893
+],
+"audio/voice/c4.mp3": [
+"audio/n3_c.mp3",
+126108,
+26181
+],
+"audio/voice/c5.mp3": [
+"audio/n3_c.mp3",
+152289,
+39357
+],
+"audio/voice/c6.mp3": [
+"audio/n3_c.mp3",
+191646,
+43677
+],
+"audio/voice/cl1.mp3": [
+"audio/n3_c.mp3",
+235323,
+21861
+],
+"audio/voice/cl2.mp3": [
+"audio/n3_c.mp3",
+257184,
+26829
+],
+"audio/voice/cl3.mp3": [
+"audio/n3_c.mp3",
+284013,
+24669
+],
+"audio/voice/d1.mp3": [
+"audio/n3_d.mp3",
+0,
+36765
+],
+"audio/voice/d2.mp3": [
+"audio/n3_d.mp3",
+36765,
+28125
+],
+"audio/voice/d3.mp3": [
+"audio/n3_d.mp3",
+64890,
+24453
+],
+"audio/voice/d4.mp3": [
+"audio/n3_d.mp3",
+89343,
+9549
+],
+"audio/voice/d5.mp3": [
+"audio/n3_d.mp3",
+98892,
+9549
+],
+"audio/voice/d6.mp3": [
+"audio/n3_d.mp3",
+108441,
+35037
+],
+"audio/voice/d7.mp3": [
+"audio/n3_d.mp3",
+143478,
+11061
+],
+"audio/voice/d8.mp3": [
+"audio/n3_d.mp3",
+154539,
+18621
+],
+"audio/voice/d9.mp3": [
+"audio/n3_d.mp3",
+173160,
+26397
+],
+"audio/voice/e01.mp3": [
+"audio/n3_e.mp3",
+0,
+31149
+],
+"audio/voice/e02.mp3": [
+"audio/n3_e.mp3",
+31149,
+22293
+],
+"audio/voice/e03.mp3": [
+"audio/n3_e.mp3",
+53442,
+29205
+],
+"audio/voice/e04.mp3": [
+"audio/n3_e.mp3",
+82647,
+36765
+],
+"audio/voice/e1.mp3": [
+"audio/n3_e.mp3",
+119412,
+18405
+],
+"audio/voice/f1.mp3": [
+"audio/n3_f.mp3",
+0,
+34821
+],
+"audio/voice/f2.mp3": [
+"audio/n3_f.mp3",
+34821,
+42597
+],
+"audio/voice/f3.mp3": [
+"audio/n3_f.mp3",
+77418,
+26829
+],
+"audio/voice/f4.mp3": [
+"audio/n3_f.mp3",
+104247,
+51021
+],
+"audio/voice/f5.mp3": [
+"audio/n3_f.mp3",
+155268,
+37845
+],
+"audio/voice/f6.mp3": [
+"audio/n3_f.mp3",
+193113,
+30501
+],
+"audio/voice/f7.mp3": [
+"audio/n3_f.mp3",
+223614,
+21861
+],
+"audio/voice/f8.mp3": [
+"audio/n3_f.mp3",
+245475,
+11061
+],
+"audio/voice/g1.mp3": [
+"audio/n3_g.mp3",
+0,
+38493
+],
+"audio/voice/g2.mp3": [
+"audio/n3_g.mp3",
+38493,
+58797
+],
+"audio/voice/g3.mp3": [
+"audio/n3_g.mp3",
+97290,
+51453
+],
+"audio/voice/g4.mp3": [
+"audio/n3_g.mp3",
+148743,
+28557
+],
+"audio/voice/h1.mp3": [
+"audio/n3_h.mp3",
+0,
+26829
+],
+"audio/voice/h2.mp3": [
+"audio/n3_h.mp3",
+26829,
+50589
+],
+"audio/voice/h3.mp3": [
+"audio/n3_h.mp3",
+77418,
+37197
+],
+"audio/voice/h4.mp3": [
+"audio/n3_h.mp3",
+114615,
+15597
+],
+"audio/voice/h5.mp3": [
+"audio/n3_h.mp3",
+130212,
+24021
+],
+"audio/voice/jg1.mp3": [
+"audio/n3_j.mp3",
+0,
+54261
+],
+"audio/voice/jg2.mp3": [
+"audio/n3_j.mp3",
+54261,
+30501
+],
+"audio/voice/jh1.mp3": [
+"audio/n3_j.mp3",
+84762,
+38925
+],
+"audio/voice/jl1.mp3": [
+"audio/n3_j.mp3",
+123687,
+36117
+],
+"audio/voice/js1.mp3": [
+"audio/n3_j.mp3",
+159804,
+42165
+],
+"audio/voice/js2.mp3": [
+"audio/n3_j.mp3",
+201969,
+26829
+],
+"audio/voice/k0.mp3": [
+"audio/n3_k.mp3",
+0,
+17757
+],
+"audio/voice/k1.mp3": [
+"audio/n3_k.mp3",
+17757,
+38277
+],
+"audio/voice/k2.mp3": [
+"audio/n3_k.mp3",
+56034,
+50157
+],
+"audio/voice/k3.mp3": [
+"audio/n3_k.mp3",
+106191,
+36549
+],
+"audio/voice/k4.mp3": [
+"audio/n3_k.mp3",
+142740,
+32877
+],
+"audio/voice/k5.mp3": [
+"audio/n3_k.mp3",
+175617,
+17325
+],
+"audio/voice/l1.mp3": [
+"audio/n3_l.mp3",
+0,
+8037
+],
+"audio/voice/l2.mp3": [
+"audio/n3_l.mp3",
+8037,
+29421
+],
+"audio/voice/l3.mp3": [
+"audio/n3_l.mp3",
+37458,
+54045
+],
+"audio/voice/l4.mp3": [
+"audio/n3_l.mp3",
+91503,
+32877
+],
+"audio/voice/l5.mp3": [
+"audio/n3_l.mp3",
+124380,
+18189
+],
+"audio/voice/m1.mp3": [
+"audio/n3_m.mp3",
+0,
+15165
+],
+"audio/voice/m2.mp3": [
+"audio/n3_m.mp3",
+15165,
+38277
+],
+"audio/voice/m3.mp3": [
+"audio/n3_m.mp3",
+53442,
+46053
+],
+"audio/voice/m4.mp3": [
+"audio/n3_m.mp3",
+99495,
+42813
+],
+"audio/voice/mp1.mp3": [
+"audio/n3_m.mp3",
+142308,
+28773
+],
+"audio/voice/mp2.mp3": [
+"audio/n3_m.mp3",
+171081,
+50157
+],
+"audio/voice/mp3.mp3": [
+"audio/n3_m.mp3",
+221238,
+23805
+],
+"audio/voice/n1.mp3": [
+"audio/n3_n.mp3",
+0,
+4581
+],
+"audio/voice/n2.mp3": [
+"audio/n3_n.mp3",
+4581,
+3501
+],
+"audio/voice/n3.mp3": [
+"audio/n3_n.mp3",
+8082,
+5661
+],
+"audio/voice/n4.mp3": [
+"audio/n3_n.mp3",
+13743,
+5661
+],
+"audio/voice/n5.mp3": [
+"audio/n3_n.mp3",
+19404,
+4581
+],
+"audio/voice/n6.mp3": [
+"audio/n3_n.mp3",
+23985,
+4365
+],
+"audio/voice/n7.mp3": [
+"audio/n3_n.mp3",
+28350,
+4797
+],
+"audio/voice/no1.mp3": [
+"audio/n3_n.mp3",
+33147,
+12789
+],
+"audio/voice/no2.mp3": [
+"audio/n3_n.mp3",
+45936,
+12357
+],
+"audio/voice/no3.mp3": [
+"audio/n3_n.mp3",
+58293,
+10629
+],
+"audio/voice/nt1.mp3": [
+"audio/n3_n.mp3",
+68922,
+27261
+],
+"audio/voice/nt2.mp3": [
+"audio/n3_n.mp3",
+96183,
+27045
+],
+"audio/voice/nt3.mp3": [
+"audio/n3_n.mp3",
+123228,
+22293
+],
+"audio/voice/o1.mp3": [
+"audio/n3_o.mp3",
+0,
+38277
+],
+"audio/voice/o2.mp3": [
+"audio/n3_o.mp3",
+38277,
+30933
+],
+"audio/voice/o3.mp3": [
+"audio/n3_o.mp3",
+69210,
+31581
+],
+"audio/voice/o4.mp3": [
+"audio/n3_o.mp3",
+100791,
+49725
+],
+"audio/voice/ok1.mp3": [
+"audio/n3_o.mp3",
+150516,
+5013
+],
+"audio/voice/ok2.mp3": [
+"audio/n3_o.mp3",
+155529,
+5661
+],
+"audio/voice/ok3.mp3": [
+"audio/n3_o.mp3",
+161190,
+6741
+],
+"audio/voice/ok4.mp3": [
+"audio/n3_o.mp3",
+167931,
+10197
+],
+"audio/voice/ok5.mp3": [
+"audio/n3_o.mp3",
+178128,
+9981
+],
+"audio/voice/p1.mp3": [
+"audio/n3_p.mp3",
+0,
+24453
+],
+"audio/voice/p2.mp3": [
+"audio/n3_p.mp3",
+24453,
+54045
+],
+"audio/voice/p3.mp3": [
+"audio/n3_p.mp3",
+78498,
+36117
+],
+"audio/voice/p4.mp3": [
+"audio/n3_p.mp3",
+114615,
+37629
+],
+"audio/voice/p5.mp3": [
+"audio/n3_p.mp3",
+152244,
+27477
+],
+"audio/voice/p6.mp3": [
+"audio/n3_p.mp3",
+179721,
+47349
+],
+"audio/voice/p7.mp3": [
+"audio/n3_p.mp3",
+227070,
+25101
+],
+"audio/voice/pr1.mp3": [
+"audio/n3_p.mp3",
+252171,
+33525
+],
+"audio/voice/pr2.mp3": [
+"audio/n3_p.mp3",
+285696,
+18405
+],
+"audio/voice/pr3.mp3": [
+"audio/n3_p.mp3",
+304101,
+23589
+],
+"audio/voice/q1.mp3": [
+"audio/n3_q.mp3",
+0,
+27693
+],
+"audio/voice/q2.mp3": [
+"audio/n3_q.mp3",
+27693,
+48645
+],
+"audio/voice/q3.mp3": [
+"audio/n3_q.mp3",
+76338,
+30933
+],
+"audio/voice/q4.mp3": [
+"audio/n3_q.mp3",
+107271,
+21861
+],
+"audio/voice/r1.mp3": [
+"audio/n3_r.mp3",
+0,
+41733
+],
+"audio/voice/r2.mp3": [
+"audio/n3_r.mp3",
+41733,
+46269
+],
+"audio/voice/r3.mp3": [
+"audio/n3_r.mp3",
+88002,
+32445
+],
+"audio/voice/r4.mp3": [
+"audio/n3_r.mp3",
+120447,
+32445
+],
+"audio/voice/r5.mp3": [
+"audio/n3_r.mp3",
+152892,
+29421
+],
+"audio/voice/rb.mp3": [
+"audio/n3_r.mp3",
+182313,
+23805
+],
+"audio/voice/rk.mp3": [
+"audio/n3_r.mp3",
+206118,
+20349
+],
+"audio/voice/rn.mp3": [
+"audio/n3_r.mp3",
+226467,
+26397
+],
+"audio/voice/rp.mp3": [
+"audio/n3_r.mp3",
+252864,
+23157
+],
+"audio/voice/rq.mp3": [
+"audio/n3_r.mp3",
+276021,
+23805
+],
+"audio/voice/rr.mp3": [
+"audio/n3_r.mp3",
+299826,
+19917
+],
+"audio/voice/rs1.mp3": [
+"audio/n3_r.mp3",
+319743,
+54909
+],
+"audio/voice/rt1.mp3": [
+"audio/n3_r.mp3",
+374652,
+12789
+],
+"audio/voice/s1.mp3": [
+"audio/n3_s.mp3",
+0,
+20781
+],
+"audio/voice/t0.mp3": [
+"audio/n3_t.mp3",
+0,
+50157
+],
+"audio/voice/t1.mp3": [
+"audio/n3_t.mp3",
+50157,
+31149
+],
+"audio/voice/t10.mp3": [
+"audio/n3_t.mp3",
+81306,
+37197
+],
+"audio/voice/t11.mp3": [
+"audio/n3_t.mp3",
+118503,
+41949
+],
+"audio/voice/t12.mp3": [
+"audio/n3_t.mp3",
+160452,
+28557
+],
+"audio/voice/t2.mp3": [
+"audio/n3_t.mp3",
+189009,
+36333
+],
+"audio/voice/t3.mp3": [
+"audio/n3_t.mp3",
+225342,
+32229
+],
+"audio/voice/t4.mp3": [
+"audio/n3_t.mp3",
+257571,
+29853
+],
+"audio/voice/t5.mp3": [
+"audio/n3_t.mp3",
+287424,
+37845
+],
+"audio/voice/t6.mp3": [
+"audio/n3_t.mp3",
+325269,
+29205
+],
+"audio/voice/t7.mp3": [
+"audio/n3_t.mp3",
+354474,
+37845
+],
+"audio/voice/t8.mp3": [
+"audio/n3_t.mp3",
+392319,
+36549
+],
+"audio/voice/t9.mp3": [
+"audio/n3_t.mp3",
+428868,
+34821
+],
+"audio/voice/td1.mp3": [
+"audio/n3_t.mp3",
+463689,
+23589
+],
+"audio/voice/td2.mp3": [
+"audio/n3_t.mp3",
+487278,
+13437
+],
+"audio/voice/td3.mp3": [
+"audio/n3_t.mp3",
+500715,
+20997
+],
+"audio/voice/te1.mp3": [
+"audio/n3_t.mp3",
+521712,
+28341
+],
+"audio/voice/te2.mp3": [
+"audio/n3_t.mp3",
+550053,
+22077
+],
+"audio/voice/te3.mp3": [
+"audio/n3_t.mp3",
+572130,
+34173
+],
+"audio/voice/te4.mp3": [
+"audio/n3_t.mp3",
+606303,
+27909
+],
+"audio/voice/te5.mp3": [
+"audio/n3_t.mp3",
+634212,
+32445
+],
+"audio/voice/th.mp3": [
+"audio/n3_t.mp3",
+666657,
+20349
+],
+"audio/voice/tz1.mp3": [
+"audio/n3_t.mp3",
+687006,
+16461
+],
+"audio/voice/tz2.mp3": [
+"audio/n3_t.mp3",
+703467,
+26397
+],
+"audio/voice/tz3.mp3": [
+"audio/n3_t.mp3",
+729864,
+12357
+],
+"audio/voice/tz4.mp3": [
+"audio/n3_t.mp3",
+742221,
+54909
+],
+"audio/voice/u0.mp3": [
+"audio/n3_u.mp3",
+0,
+33309
+],
+"audio/voice/u9.mp3": [
+"audio/n3_u.mp3",
+33309,
+20349
+],
+"audio/voice/ua.mp3": [
+"audio/n3_u.mp3",
+53658,
+33957
+],
+"audio/voice/uc1.mp3": [
+"audio/n3_u.mp3",
+87615,
+80181
+],
+"audio/voice/uc10.mp3": [
+"audio/n3_u.mp3",
+167796,
+34389
+],
+"audio/voice/uc11.mp3": [
+"audio/n3_u.mp3",
+202185,
+32445
+],
+"audio/voice/uc12.mp3": [
+"audio/n3_u.mp3",
+234630,
+43677
+],
+"audio/voice/uc2.mp3": [
+"audio/n3_u.mp3",
+278307,
+26397
+],
+"audio/voice/uc3.mp3": [
+"audio/n3_u.mp3",
+304704,
+44325
+],
+"audio/voice/uc4.mp3": [
+"audio/n3_u.mp3",
+349029,
+32661
+],
+"audio/voice/uc4b.mp3": [
+"audio/n3_u.mp3",
+381690,
+17973
+],
+"audio/voice/uc5.mp3": [
+"audio/n3_u.mp3",
+399663,
+35037
+],
+"audio/voice/uc6.mp3": [
+"audio/n3_u.mp3",
+434700,
+19917
+],
+"audio/voice/uc7.mp3": [
+"audio/n3_u.mp3",
+454617,
+21429
+],
+"audio/voice/uc8.mp3": [
+"audio/n3_u.mp3",
+476046,
+30717
+],
+"audio/voice/uc9.mp3": [
+"audio/n3_u.mp3",
+506763,
+30717
+],
+"audio/voice/ue1.mp3": [
+"audio/n3_u.mp3",
+537480,
+54477
+],
+"audio/voice/ue10.mp3": [
+"audio/n3_u.mp3",
+591957,
+27477
+],
+"audio/voice/ue11.mp3": [
+"audio/n3_u.mp3",
+619434,
+31365
+],
+"audio/voice/ue12.mp3": [
+"audio/n3_u.mp3",
+650799,
+33309
+],
+"audio/voice/ue2.mp3": [
+"audio/n3_u.mp3",
+684108,
+24021
+],
+"audio/voice/ue3.mp3": [
+"audio/n3_u.mp3",
+708129,
+29421
+],
+"audio/voice/ue4.mp3": [
+"audio/n3_u.mp3",
+737550,
+36117
+],
+"audio/voice/ue5.mp3": [
+"audio/n3_u.mp3",
+773667,
+29637
+],
+"audio/voice/ue5b.mp3": [
+"audio/n3_u.mp3",
+803304,
+40869
+],
+"audio/voice/ue6.mp3": [
+"audio/n3_u.mp3",
+844173,
+22509
+],
+"audio/voice/ue7.mp3": [
+"audio/n3_u.mp3",
+866682,
+18189
+],
+"audio/voice/ue8.mp3": [
+"audio/n3_u.mp3",
+884871,
+23373
+],
+"audio/voice/ue9.mp3": [
+"audio/n3_u.mp3",
+908244,
+24669
+],
+"audio/voice/uo.mp3": [
+"audio/n3_u.mp3",
+932913,
+12357
+],
+"audio/voice/up1.mp3": [
+"audio/n3_u.mp3",
+945270,
+59229
+],
+"audio/voice/up2.mp3": [
+"audio/n3_u.mp3",
+1004499,
+18837
+],
+"audio/voice/up3.mp3": [
+"audio/n3_u.mp3",
+1023336,
+36117
+],
+"audio/voice/up4.mp3": [
+"audio/n3_u.mp3",
+1059453,
+31797
+],
+"audio/voice/up5.mp3": [
+"audio/n3_u.mp3",
+1091250,
+26397
+],
+"audio/voice/up6.mp3": [
+"audio/n3_u.mp3",
+1117647,
+28341
+],
+"audio/voice/up7.mp3": [
+"audio/n3_u.mp3",
+1145988,
+26829
+],
+"audio/voice/us1.mp3": [
+"audio/n3_u.mp3",
+1172817,
+63981
+],
+"audio/voice/us2.mp3": [
+"audio/n3_u.mp3",
+1236798,
+56637
+],
+"audio/voice/us3.mp3": [
+"audio/n3_u.mp3",
+1293435,
+31797
+],
+"audio/voice/us4.mp3": [
+"audio/n3_u.mp3",
+1325232,
+36117
+],
+"audio/voice/us5.mp3": [
+"audio/n3_u.mp3",
+1361349,
+35901
+],
+"audio/voice/us6.mp3": [
+"audio/n3_u.mp3",
+1397250,
+30933
+],
+"audio/voice/us7.mp3": [
+"audio/n3_u.mp3",
+1428183,
+42813
+],
+"audio/voice/us8.mp3": [
+"audio/n3_u.mp3",
+1470996,
+32661
+],
+"audio/voice/ux.mp3": [
+"audio/n3_u.mp3",
+1503657,
+16029
+],
+"audio/voice/uy.mp3": [
+"audio/n3_u.mp3",
+1519686,
+25749
+],
+"audio/voice/v0.mp3": [
+"audio/n3_v.mp3",
+0,
+41301
+],
+"audio/voice/v0b.mp3": [
+"audio/n3_v.mp3",
+41301,
+16029
+],
+"audio/voice/v1.mp3": [
+"audio/n3_v.mp3",
+57330,
+38277
+],
+"audio/voice/v10.mp3": [
+"audio/n3_v.mp3",
+95607,
+20133
+],
+"audio/voice/v11.mp3": [
+"audio/n3_v.mp3",
+115740,
+7173
+],
+"audio/voice/v12.mp3": [
+"audio/n3_v.mp3",
+122913,
+35253
+],
+"audio/voice/v13.mp3": [
+"audio/n3_v.mp3",
+158166,
+29637
+],
+"audio/voice/v2.mp3": [
+"audio/n3_v.mp3",
+187803,
+6957
+],
+"audio/voice/v3.mp3": [
+"audio/n3_v.mp3",
+194760,
+13869
+],
+"audio/voice/v4.mp3": [
+"audio/n3_v.mp3",
+208629,
+19701
+],
+"audio/voice/v5.mp3": [
+"audio/n3_v.mp3",
+228330,
+16677
+],
+"audio/voice/v6.mp3": [
+"audio/n3_v.mp3",
+245007,
+37197
+],
+"audio/voice/v7.mp3": [
+"audio/n3_v.mp3",
+282204,
+13869
+],
+"audio/voice/v8.mp3": [
+"audio/n3_v.mp3",
+296073,
+19701
+],
+"audio/voice/v9.mp3": [
+"audio/n3_v.mp3",
+315774,
+43893
+],
+"audio/voice/w1.mp3": [
+"audio/n3_w.mp3",
+0,
+62037
+],
+"audio/voice/w2.mp3": [
+"audio/n3_w.mp3",
+62037,
+37845
+],
+"audio/voice/w3.mp3": [
+"audio/n3_w.mp3",
+99882,
+41085
+],
+"audio/voice/w4.mp3": [
+"audio/n3_w.mp3",
+140967,
+57069
+],
+"audio/voice/w5.mp3": [
+"audio/n3_w.mp3",
+198036,
+38709
+],
+"audio/voice/w6.mp3": [
+"audio/n3_w.mp3",
+236745,
+32229
+],
+"audio/voice/w7.mp3": [
+"audio/n3_w.mp3",
+268974,
+20133
+],
+"audio/voice/w7b.mp3": [
+"audio/n3_w.mp3",
+289107,
+23805
+],
+"audio/voice/w8.mp3": [
+"audio/n3_w.mp3",
+312912,
+25965
+],
+"audio/voice/w9.mp3": [
+"audio/n3_w.mp3",
+338877,
+32877
+],
+"audio/voice/x1.mp3": [
+"audio/n3_x.mp3",
+0,
+72621
+],
+"audio/voice/x2.mp3": [
+"audio/n3_x.mp3",
+72621,
+28341
+],
+"audio/voice/x2b.mp3": [
+"audio/n3_x.mp3",
+100962,
+30717
+],
+"audio/voice/x2c.mp3": [
+"audio/n3_x.mp3",
+131679,
+28125
+],
+"audio/voice/x3.mp3": [
+"audio/n3_x.mp3",
+159804,
+16893
+],
+"audio/voice/x4.mp3": [
+"audio/n3_x.mp3",
+176697,
+34173
+],
+"audio/voice/y1.mp3": [
+"audio/n3_y.mp3",
+0,
+33093
+],
+"audio/voice/y10.mp3": [
+"audio/n3_y.mp3",
+33093,
+25101
+],
+"audio/voice/y2.mp3": [
+"audio/n3_y.mp3",
+58194,
+25101
+],
+"audio/voice/y3.mp3": [
+"audio/n3_y.mp3",
+83295,
+29421
+],
+"audio/voice/y4.mp3": [
+"audio/n3_y.mp3",
+112716,
+35685
+],
+"audio/voice/y5.mp3": [
+"audio/n3_y.mp3",
+148401,
+31365
+],
+"audio/voice/y6.mp3": [
+"audio/n3_y.mp3",
+179766,
+38709
+],
+"audio/voice/y7.mp3": [
+"audio/n3_y.mp3",
+218475,
+39789
+],
+"audio/voice/y8.mp3": [
+"audio/n3_y.mp3",
+258264,
+29637
+],
+"audio/voice/y9.mp3": [
+"audio/n3_y.mp3",
+287901,
+33309
+],
+"audio/s/alarm.mp3": [
+"audio/sfx.mp3",
+0,
+6522
+],
+"audio/s/bigshine.mp3": [
+"audio/sfx.mp3",
+6522,
+29825
+],
+"audio/s/boom.mp3": [
+"audio/sfx.mp3",
+36347,
+15717
+],
+"audio/s/cannon.mp3": [
+"audio/sfx.mp3",
+52064,
+12582
+],
+"audio/s/cheer.mp3": [
+"audio/sfx.mp3",
+64646,
+14881
+],
+"audio/s/fire.mp3": [
+"audio/sfx.mp3",
+79527,
+30477
+],
+"audio/s/hammer.mp3": [
+"audio/sfx.mp3",
+110004,
+5268
+],
+"audio/s/jingle.mp3": [
+"audio/sfx.mp3",
+115272,
+16553
+],
+"audio/s/jump.mp3": [
+"audio/sfx.mp3",
+131825,
+5268
+],
+"audio/s/laser.mp3": [
+"audio/sfx.mp3",
+137093,
+7776
+],
+"audio/s/no.mp3": [
+"audio/sfx.mp3",
+144869,
+3387
+],
+"audio/s/paper.mp3": [
+"audio/sfx.mp3",
+148256,
+6104
+],
+"audio/s/pick.mp3": [
+"audio/sfx.mp3",
+154360,
+2969
+],
+"audio/s/pop.mp3": [
+"audio/sfx.mp3",
+157329,
+2133
+],
+"audio/s/roll.mp3": [
+"audio/sfx.mp3",
+159462,
+5268
+],
+"audio/s/slash.mp3": [
+"audio/sfx.mp3",
+164730,
+4641
+],
+"audio/s/sparkle.mp3": [
+"audio/sfx.mp3",
+169371,
+19688
+],
+"audio/s/star.mp3": [
+"audio/sfx.mp3",
+189059,
+10910
+],
+"audio/s/step.mp3": [
+"audio/sfx.mp3",
+199969,
+2969
+],
+"audio/s/stomp.mp3": [
+"audio/sfx.mp3",
+202938,
+10075
+],
+"audio/s/tap.mp3": [
+"audio/sfx.mp3",
+213013,
+1297
+],
+"audio/s/thrust.mp3": [
+"audio/sfx.mp3",
+214310,
+3805
+],
+"audio/s/transform.mp3": [
+"audio/sfx.mp3",
+218115,
+17389
+],
+"audio/s/whoosh.mp3": [
+"audio/sfx.mp3",
+235504,
+5059
+],
+"audio/s/wind.mp3": [
+"audio/sfx.mp3",
+240563,
+33455
+]
+}
