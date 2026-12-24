@@ -9,6 +9,7 @@ export const FACE = {
 };
 export const MEDAL = '<svg viewBox="0 0 200 250"><path d="M52 0h40l22 96H80zM148 0h-40L86 96h34z" fill="#d8232f"/><path d="M66 0h12l22 96H88zM134 0h-12l-22 96h12z" fill="#fff"/><circle cx="100" cy="160" r="82" fill="#c98a12"/><circle cx="100" cy="156" r="80" fill="#ffd23a"/><circle cx="100" cy="156" r="62" fill="#f5b91e" stroke="#fff3b8" stroke-width="5"/><path d="M72 192h56v12H72zM78 188l-10-52 18 17 14-29 14 29 18-17-10 52z" fill="#fffbe6"/><circle cx="100" cy="120" r="6" fill="#e2322f"/><circle cx="68" cy="134" r="5" fill="#2f74d8"/><circle cx="132" cy="134" r="5" fill="#2f74d8"/></svg>';
 for (const [id, n] of [['bHome', 'map'], ['bSnd', 'snd'], ['bPar', 'par'], ['bHint', 'hint'], ['bUndo', 'undo'], ['bWood', 'wood'], ['bAgain', 'ear'], ['skip', 'skip'], ['go', 'play']]) $('#' + id).innerHTML = ico(n);
+$('#bPass').innerHTML = ico('skip') + '<span>통과</span>';
 // 전체 화면
 { const d = document, e = d.documentElement, b = $('#bFull'), on = () => d.fullscreenElement || d.webkitFullscreenElement, ask = e.requestFullscreen || e.webkitRequestFullscreen, draw = () => { b.innerHTML = ico(on() ? 'small' : 'full'); b.setAttribute('aria-label', on() ? '전체 화면 끄기' : '전체 화면'); };
   b.hidden = !ask || !(d.fullscreenEnabled || d.webkitFullscreenEnabled); draw(); for (const k of ['fullscreenchange', 'webkitfullscreenchange']) d.addEventListener(k, draw);

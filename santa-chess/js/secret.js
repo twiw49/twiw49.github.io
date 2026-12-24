@@ -76,10 +76,10 @@ export async function secret(A, choose, boardCam) {
   };
   const S = [promo, castle, passant, draw];
   for (; ;) {
-    const box = $('#pick'), nx = S.findIndex((_, i) => !(D[i] > 0)); let got = -1, el = 0; A.clear(); A.danger([]); ui(['bHome', 'bPar', 'pick']); box.classList.add('dj', 'bk');
+    const box = $('#pick'), nx = S.findIndex((_, i) => !(D[i] > 0)); let got = -1, el = 0; app.sub = null; A.clear(); A.danger([]); ui(['bHome', 'bPar', 'pick']); box.classList.add('dj', 'bk');
     box.firstElementChild.innerHTML = BOOK.map((s, i) => `<button data-i="${i}" ${save.free || nx < 0 || i <= nx ? '' : 'disabled'} class="${i === nx ? 'pulse' : ''}"><span>${s}</span><em>${[1, 2, 3].map(j => `<i class="${(D[i] || 0) >= j ? 'f' : ''}"></i>`).join('')}</em></button>`).join('') + '<button data-i="99" class="out"><span><svg viewBox="0 0 24 24"><path d="M12 2 2 10h3v11h5v-6h4v6h5V10h3z"/></svg></span></button>';
     box.querySelectorAll('button').forEach(b => b.onclick = () => { got = +b.dataset.i; sfx('pick'); }); if (first || nx >= 0) quiet(say('u0')); first = false;
     await until(() => { el += app.dt; if (app.auto && el > .3) got = app.autoSecret?.length ? app.autoSecret.shift() : 99; return got >= 0; }); box.hidden = true; box.classList.remove('dj', 'bk'); if (got === 99) return played && S.every((_, i) => D[i] > 0);
-    ui(['bHome', 'bPar', 'bHint']); $('#bHint').disabled = true; told = 0; await S[got](); played = 1; A.danger([]); D[got] = (D[got] || 0) + 1; put({ secret: D }); sting('clear'); A.cheer(); quiet(A.fire(5)); app.hud.mood('cheer', 3); await wait(.5); await say(S.every((_, i) => D[i]) && D[got] === 1 ? 'ua' : 'u9'); await wait(.3);
+    ui(['bHome', 'bPar', 'bHint']); $('#bHint').disabled = true; told = 0; app.sub = { k: 'secret', i: got }; await S[got](); played = 1; A.danger([]); D[got] = (D[got] || 0) + 1; put({ secret: D }); sting('clear'); A.cheer(); quiet(A.fire(5)); app.hud.mood('cheer', 3); await wait(.5); await say(S.every((_, i) => D[i]) && D[got] === 1 ? 'ua' : 'u9'); await wait(.3);
   }
 }

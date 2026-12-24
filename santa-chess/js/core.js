@@ -71,7 +71,7 @@ export const until = f => new Promise((res, rej) => app.tasks.push({ t: 0, d: 0,
 export const tween = (d, fn, e = ease.io) => task(d, fn, e);
 export const move = (o, to, d, e = ease.io) => { const a = o.position.clone(); return tween(d, u => o.position.lerpVectors(a, to, u), e); };
 export const quiet = p => { p.catch(e => { if (e !== CANCEL) throw e; }); return p; };
-export function cancelAll() { const L = app.tasks.splice(0); for (const k of L) { k.dead = true; k.rej(CANCEL); } hush(); app.tap = app.drag = app.up = app.hover = app.wheel = null; app.arena?.hover(-1); $('#mouse').classList.remove('on'); $('#pick').classList.remove('dj'); $('#skip').onclick = null; }
+export function cancelAll() { const L = app.tasks.splice(0); for (const k of L) { k.dead = true; k.rej(CANCEL); } hush(); app.tap = app.drag = app.up = app.hover = app.wheel = null; app.arena?.hover(-1); $('#mouse').classList.remove('on'); $('#pick').classList.remove('dj', 'bk', 'ox'); $('#bPass').hidden = true; app.sub = null; $('#skip').onclick = null; }
 let flowId = 0;
 export async function flow(fn) { // 새 장면 흐름을 시작하면 앞의 것은 멈춘다
   const id = ++flowId; cancelAll(); sub(''); app.speed = 1; cam.shake = 0;

@@ -15,10 +15,10 @@ const alarm = t => { flash(t); sfx('alarm'); shake(.04); };
 export async function dojo(A, choose, boardCam) {
   const D = save.dojo || {}; preload(['t0', 'td3', 'tz1', 'tz2', 'tz3', 'tz4', 'te1', 'te2', 'te3', 'te4']); boardCam(); await fade(0, .4); let first = !save.dojoSeen; put({ dojoSeen: 1 });
   for (; ;) {
-    const nextS = STAGE.findIndex((_, i) => !(D[i] > 0)), box = $('#pick'); let got = -1; A.clear(); ui(['bHome', 'bPar', 'pick']); box.classList.add('dj');
+    const nextS = STAGE.findIndex((_, i) => !(D[i] > 0)), box = $('#pick'); let got = -1; app.sub = null; A.clear(); ui(['bHome', 'bPar', 'pick']); box.classList.add('dj');
     box.firstElementChild.innerHTML = STAGE.map((s, i) => { const n = D[i] || 0, open = save.free || i <= (nextS < 0 ? 99 : nextS); return `<button data-i="${i}" ${open ? '' : 'disabled'} class="${i === nextS ? 'pulse' : ''}"><span>${icon(s)}</span><em>${[1, 2, 3].map(j => `<i class="${n >= j ? 'f' : ''}"></i>`).join('')}</em></button>`; }).join('') + '<button data-i="99" class="out"><span><svg viewBox="0 0 24 24"><path d="M12 2 2 10h3v11h5v-6h4v6h5V10h3z"/></svg></span></button>';
     box.querySelectorAll('button').forEach(b => b.onclick = () => { got = +b.dataset.i; sfx('pick'); }); quiet(say(first ? 't0' : 'td3')); first = false; let el = 0;
-    await until(() => { el += app.dt; if (app.auto && el > .3) got = app.autoDojo?.length ? app.autoDojo.shift() : 99; return got >= 0; }); box.hidden = true; box.classList.remove('dj'); ui(['bHome', 'bPar', 'bHint']); if (got === 99) return;
+    await until(() => { el += app.dt; if (app.auto && el > .3) got = app.autoDojo?.length ? app.autoDojo.shift() : 99; return got >= 0; }); box.hidden = true; box.classList.remove('dj'); ui(['bHome', 'bPar', 'bHint']); if (got === 99) return; app.sub = { k: 'dojo', i: got };
     if (got === 0) await escape(A); else await stage(A, choose, got, D); D[got] = (D[got] || 0) + 1; put({ dojo: D }); sting('clear'); A.cheer(); quiet(A.fire(5)); app.hud.mood('cheer', 3); await wait(.5); await say(STAGE.every((_, i) => D[i]) && !save.doctor ? (put({ doctor: 1 }), 'td2') : 'td1');
   }
 }
@@ -57,12 +57,3 @@ async function stage(A, choose, n, D) {
   }
 }
 // 폰 달리기: 폰만으로 하는 작은 시합
-export async function race(A, choose) {
-  for (; ;) {
-    await A.drop('8/2pppp2/8/8/8/8/2PPPP2/8'); quiet(say('pr1')); const g = A.game; let res = 0;
-    for (let n = 0; !res; n++) {
-      g.turn = 0; g.ep = -1; let L = g.legal(); if (L.length) { const m = await choose({ idle: 0 }); await A.play(m); if (m.x || !g.b.some(p => p & 8)) { res = 1; break; } } g.turn = 1; g.ep = -1; const B = g.legal(); if (!L.length && !B.length) { res = -1; break; } if (!B.length) continue; await wait(.35); const c = B.filter(m => m.c), e = B.filter(m => m.x); const pick = a => a[Math.random() * a.length | 0]; const m = e.length ? e[0] : c.length && Math.random() < .35 ? pick(c) : pick(B); await A.play(m); if (m.x || !g.b.some(p => p && !(p & 8))) res = -1;
-    }
-    if (res > 0) { sting('clear'); A.cheer(); quiet(A.fire(4)); app.hud.mood('cheer', 2); await say('pr2'); return; } await say('pr3'); if (app.auto) return;
-  }
-}
