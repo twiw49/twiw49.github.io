@@ -27,16 +27,16 @@ export function initGfx(canvas) {
   renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: TEST });
   renderer.toneMapping = THREE.NoToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.autoClear = false; renderer.info.autoReset = false;
   const pg = app.pg = new THREE.PMREMGenerator(renderer); env = app.env = pg.fromScene(new RoomEnvironment(), .04).texture;
-  post = app.post = new Post(renderer); addEventListener('resize', resize); resize();
+  { const gl = renderer.getContext(), x = gl.getExtension('WEBGL_debug_renderer_info'), n = String(gl.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : gl.RENDERER)); app.ultra = /NVIDIA|GeForce|RTX|Radeon (RX|Pro)|Apple M|Arc/i.test(n) && !TEST ? 1 : 0; } post = app.post = new Post(renderer); addEventListener('resize', resize); resize();
 }
 export function resize() {
-  const W = app.W = innerWidth || 1, H = app.H = innerHeight || 1, dpr = devicePixelRatio || 1; let pr = Math.min(dpr, [2, 1.5, 1.1, .8][app.q]); pr = Math.min(pr, Math.sqrt([4.2e6, 2.1e6, 1.1e6, 6e5][app.q] / (W * H))); if (app.pr) pr = app.pr;
+  const W = app.W = innerWidth || 1, H = app.H = innerHeight || 1, dpr = devicePixelRatio || 1; let pr = app.ultra ? Math.min(2, Math.max(dpr, 1.6)) : Math.min(dpr, [2, 1.5, 1.1, .8][app.q]); pr = Math.min(pr, Math.sqrt((app.ultra ? 6.2e6 : [4.2e6, 2.1e6, 1.1e6, 6e5][app.q]) / (W * H))); if (app.pr) pr = app.pr;
   renderer.setPixelRatio(pr); renderer.setSize(W, H, false); post.setSize(W * pr, H * pr, app.q); FUR.q = app.q;
   pSize.value = H * pr * .5; cam.aspect = W / H; document.body.classList.toggle('tall', W / H < .95); app.onresize?.();
 }
 // 장면 스스로를 비추는 환경 빛: 금속과 얼음, 눈동자에 진짜 주변이 비친다
 export function bakeEnv(S, x = 0, y = 3, z = 0, I = .7) {
-  const rt = new THREE.WebGLCubeRenderTarget(256, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter }), c = new THREE.CubeCamera(.1, 900, rt), hid = (S.envHide || []).filter(o => o.visible); S.scene.traverse(o => { if ((o.isReflector || o.isInstancedMesh2) && o.visible) hid.push(o); }); hid.forEach(o => o.visible = false); c.position.set(x, y, z); S.scene.add(c); const sm = renderer.shadowMap.autoUpdate; c.update(renderer, S.scene); renderer.shadowMap.autoUpdate = sm; S.scene.remove(c); hid.forEach(o => o.visible = true);
+  const rt = new THREE.WebGLCubeRenderTarget(S.arena && app.ultra ? 512 : 256, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter }), c = new THREE.CubeCamera(.1, 900, rt), hid = (S.envHide || []).filter(o => o.visible); S.scene.traverse(o => { if ((o.isReflector || o.isInstancedMesh2) && o.visible) hid.push(o); }); hid.forEach(o => o.visible = false); c.position.set(x, y, z); S.scene.add(c); const sm = renderer.shadowMap.autoUpdate; c.update(renderer, S.scene); renderer.shadowMap.autoUpdate = sm; S.scene.remove(c); hid.forEach(o => o.visible = true);
   const t = app.pg.fromCubemap(rt.texture).texture; rt.dispose(); S.scene.environment = t; S.scene.environmentIntensity = I;
 }
 export function newScene({ bg = 0x0a1230, fog, sky = 0x8fb0ff, ground = 0x40303a, hemi = .6, envI = .35 } = {}) {
@@ -63,7 +63,8 @@ export function loop(now) {
   requestAnimationFrame(loop); if (document.hidden || app.paused) { last = now; return; }
   const raw = (now - last) / 1000; last = now; let left = Math.min(raw, raw > 1 ? .05 : .5); while (left > .001) { const d = Math.min(left, .05); step(d); left -= d; } render(); if (raw > 1) return;
   // 느린 기기에서는 화질을 한 단계씩 낮춘다
-  frames++; slow = lerp(slow, raw, .04); if ((frames > 90 || (frames > 12 && slow > .09)) && slow > .03 && app.q < 3) { app.q++; frames = 0; slow = .016; resize(); }
+  frames++; slow = lerp(slow, raw, .04); if (app.ultra && frames > 40 && slow > .0215) { app.ultra = 0; frames = 0; slow = .016; resize(); return; } // 초고화질은 여유 있는 그래픽카드에서만
+  if ((frames > 90 || (frames > 12 && slow > .09)) && slow > .03 && app.q < 3) { app.q++; frames = 0; slow = .016; resize(); }
 }
 export const task = (d, fn, e) => new Promise((res, rej) => app.tasks.push({ t: 0, d, fn, e, res, rej }));
 export const wait = d => task(d);
@@ -71,7 +72,7 @@ export const until = f => new Promise((res, rej) => app.tasks.push({ t: 0, d: 0,
 export const tween = (d, fn, e = ease.io) => task(d, fn, e);
 export const move = (o, to, d, e = ease.io) => { const a = o.position.clone(); return tween(d, u => o.position.lerpVectors(a, to, u), e); };
 export const quiet = p => { p.catch(e => { if (e !== CANCEL) throw e; }); return p; };
-export function cancelAll() { const L = app.tasks.splice(0); for (const k of L) { k.dead = true; k.rej(CANCEL); } hush(); app.tap = app.drag = app.up = app.hover = app.wheel = null; app.arena?.hover(-1); $('#mouse').classList.remove('on'); $('#pick').classList.remove('dj', 'bk', 'ox'); $('#bPass').hidden = true; app.sub = null; $('#skip').onclick = null; }
+export function cancelAll() { const L = app.tasks.splice(0); for (const k of L) { k.dead = true; k.rej(CANCEL); } hush(); app.tap = app.drag = app.up = app.hover = app.wheel = null; app.arena?.hover(-1); $('#mouse').classList.remove('on'); $('#pick').classList.remove('dj', 'bk', 'ox', 'tc'); $('#bPass').hidden = true; app.sub = null; $('#skip').onclick = null; }
 let flowId = 0;
 export async function flow(fn) { // 새 장면 흐름을 시작하면 앞의 것은 멈춘다
   const id = ++flowId; cancelAll(); sub(''); app.speed = 1; cam.shake = 0;

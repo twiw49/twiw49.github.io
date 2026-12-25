@@ -1,4 +1,4 @@
-import { THREE, V3, G, Part, MAT, MATR, MATG, U, rng, glow, canvasTex, Particles, clamp, lerp, damp, ease, grp, shape } from './gfx.js';
+import { THREE, V3, G, Part, MAT, MATB, MATR, MATG, WOOD, U, rng, glow, canvasTex, Particles, clamp, lerp, damp, ease, grp, shape } from './gfx.js';
 import { app, newScene, sun, wait, tween, task, sfx, shake, view, cam, rayAt, quiet } from './core.js';
 import { Chess, P, N, B, R, Q, K, type, color, sq } from './chess.js';
 import { Robot, TEAM } from './robots.js';
@@ -8,16 +8,16 @@ export const pos = s => V3((s & 7) - 3.5, 0, 3.5 - (s >> 3));
 const TOP = .02;
 export function arena() { // 눈 덮인 라플란드 숲 빈터, 두 성 사이에 놓인 커다란 체스판
   const SD = [-.42, .5, -.62], s = newScene({ bg: 0x071026, sky: 0x86a6f4, ground: 0x6f7cb8, hemi: .6, envI: .42 }), S = { arena: 1, scene: s, rim: .16, exp: 1.12, snowOn: 1, envAt: [0, 2.5, 0, 0], look: { bloom: .2, dof: .22, fog: [.009, .1, -1.5, 260], fogC: 0x2a4688, sunC: 0x86a0dc, sunD: SD, aoR: .6 } }, Rn = rng(31);
-  s.add(heaven({ aurora: .95, sun: SD, moon: .05, look: [-.2, -1], mid: '#122a62', low: '#3b5fa6' }));
-  S.key = sun(s, 0xffedd6, 2.05, -6, 13, 7, 8.6, { size: 2048, far: 40 }); const rimL = new THREE.DirectionalLight(0x8fb4ff, 1.25); rimL.position.set(SD[0] * 30, 14, SD[2] * 30); s.add(rimL);
+  s.add(S.sky = heaven({ aurora: .95, sun: SD, moon: .05, look: [-.2, -1], mid: '#122a62', low: '#3b5fa6' }));
+  S.key = sun(s, 0xffedd6, 2.05, -6, 13, 7, 8.6, { size: 4096, far: 40 }); const rimL = new THREE.DirectionalLight(0x8fb4ff, 1.25); rimL.position.set(SD[0] * 30, 14, SD[2] * 30); s.add(rimL);
   const h = (x, z) => { const r = Math.hypot(x, z * .8), k = clamp((r - 8.5) / 24); let y = -1.5 + k * k * (3 - 2 * k) * (2 + 11 * fbm2(x * .025 + 7, z * .025 + 2, 4)) + (fbm2(x * .22, z * .22 + 5, 3) - .45) * (.3 + k); if (z < -40) y += ((-z - 40) * .06) ** 1.55 * (.35 + fbm2(x * .016 + 3, z * .016, 4)); return y; };
-  const gr = snowLand(300, 210, h, { col: '#b4c6f0' }); gr.receiveShadow = true; s.add(gr);
+  const gr = snowLand(300, 210, h, { col: '#b4c6f0' }); gr.receiveShadow = true; s.add(gr); S.gr = gr;
   const T = []; for (let i = 0; i < 900; i++) { const a = Rn() * 6.283, r = 17 + Math.pow(Rn(), .75) * 95, x = Math.sin(a) * r, z = Math.cos(a) * r; if (Math.abs(x) < 9.5 && z > -14 && z < 40) continue; if (z > 14 && Math.abs(x) < 16) continue; if (fbm2(x * .06, z * .06, 2) < .32) continue; T.push([x, h(x, z) - .2, z, 4.5 + Rn() * 5.5]); } S.forest = new Forest(T, { sun: SD, sunI: 1.9, skyI: .72, warm: { p: [0, 1, -8], r: 9, c: '#ffb468', i: .5 } }); s.add(S.forest.o);
   const p = new Part(), bd = new Part();
   // 체스판: 옻칠한 호두나무 테두리와 황동 장식
-  bd.add(G.box(9.3, .5, 9.3, .12, 3), '#4a3222', { p: [0, -.27, 0], w: .3, q: .42 }); bd.add(G.box(8.36, .08, 8.36, .02), '#d9a85c', { p: [0, -.03, 0], m: .85, q: .28 });
-  for (let i = 0; i < 64; i++) { const v = pos(i), lt = ((i & 7) + (i >> 3)) % 2; bd.add(G.box(.985, .1, .985, .025, 2), lt ? '#efcf9a' : '#5c4431', { p: [v.x, TOP - .05, v.z], w: .7, q: .32 }); }
-  for (const [x, z] of [[-4.42, -4.42], [4.42, -4.42], [-4.42, 4.42], [4.42, 4.42]]) { bd.add(G.box(.62, .56, .62, .08, 2), '#d8a840', { p: [x, -.26, z], m: .95, q: .3 }); bd.add(G.sph(.2, 20, 14), '#e8bf50', { p: [x, .1, z], m: .95, q: .2 }); } bd.add(G.box(9.9, .5, 9.9, .16, 3), '#3a2317', { p: [0, -.72, 0], w: .3, q: .6 }); s.add(bd.mesh(MAT));
+  bd.add(G.box(9.3, .5, 9.3, .12, 6), '#4a3222', { p: [0, -.27, 0], k: 'frame', q: .34 }); bd.add(G.box(8.36, .08, 8.36, .02), '#d9a85c', { p: [0, -.03, 0], m: .85, q: .28 });
+  for (let i = 0; i < 64; i++) { const v = pos(i), lt = ((i & 7) + (i >> 3)) % 2; bd.add(G.box(.985, .1, .985, .018, 4), lt ? '#ecc893' : '#5f412c', { p: [v.x, TOP - .05, v.z], k: lt ? 'maple' : 'walnut', q: .3 }); }
+  for (const [x, z] of [[-4.42, -4.42], [4.42, -4.42], [-4.42, 4.42], [4.42, 4.42]]) { bd.add(G.box(.62, .56, .62, .08, 5), '#d8a840', { p: [x, -.26, z], m: .95, q: .3 }); bd.add(G.sph(.2, 48, 32), '#e8bf50', { p: [x, .1, z], m: .95, q: .2 }); } bd.add(G.box(9.9, .5, 9.9, .16, 3), '#3a2317', { p: [0, -.72, 0], k: 'frame', q: .5 }); S.bd = bd.mesh(MATB); s.add(S.bd);
   // 바위 받침
   for (let i = 0; i < 44; i++) { const a = i / 44 * 6.283, r = 7.15 / Math.max(Math.abs(Math.sin(a)), Math.abs(Math.cos(a))) ** .72, q = .55 + Rn() * .5, g = mergeVertices(new THREE.IcosahedronGeometry(q, 4).deleteAttribute('uv').deleteAttribute('normal'), 1e-3), P = g.attributes.position; for (let j = 0; j < P.count; j++) { const v = V3().fromBufferAttribute(P, j), n = .72 + .55 * fbm2(v.x * 1.3 / q + i * 3, v.z * 1.3 / q + v.y / q, 3); P.setXYZ(j, v.x * n * 1.25, v.y * n * .8, v.z * n); } g.computeVertexNormals(); p.add(g, '#646a7a', { p: [Math.sin(a) * r * .86, -1.15, Math.cos(a) * r * .86], r: [0, a, 0], q: .95, k: 'stone' }); }
   // 양쪽 진영: 돌로 쌓은 성벽, 눈 덮인 지붕, 깃발, 창 불빛
@@ -29,7 +29,17 @@ export function arena() { // 눈 덮인 라플란드 숲 빈터, 두 성 사이�
   for (const [x, z, c] of [[-5.4, -5.2, 0xff8a40], [5.4, -5.2, 0xff8a40], [-5.4, 5.2, 0x58b4ff], [5.4, 5.2, 0x58b4ff]]) s.add(warmLight(x, 1.9, z, 26, 13, c)); s.add(warmLight(0, 2.4, -9.2, 30, 14, 0xffa050));
   S.torch = []; for (const [x, z, c] of [[-5.3, -5, 0xff7a3a], [5.3, -5, 0xff7a3a], [-5.3, 5, 0x5ac0ff], [5.3, 5, 0x5ac0ff]]) { p.add(G.cyl(.09, .13, 2.6, 10), '#4a2f1e', { p: [x, -.1, z], k: 'bark' }); p.add(G.cyl(.26, .15, .34, 12), '#d8a840', { p: [x, 1.25, z], m: .8, q: .3 }); const g = glow(c, 2.4, .7); g.position.set(x, 1.75, z); s.add(g); S.torch.push([g, V3(x, 1.4, z), c]); }
   s.add(p.mesh(MATR)); S.snow = new Snow(520, [34, 20, 34], .085); s.add(S.snow.o);
-  S.a = new Arena(S); S.update = (dt, t) => { for (const [g, v, c] of S.torch) { g.material.opacity = .6 + .16 * Math.sin(t * 11 + v.x); if (Math.random() < dt * 9) S.a.fx.emit(V3(v.x + (Math.random() - .5) * .15, v.y + .1, v.z), V3(0, 1.1 + Math.random() * .6, 0), { life: .7, size: .5, col: c, grow: -.7, a: .8 }); } S.snow.u.o.value.set(0, 6, 0); S.a.update(dt, t); }; return S;
+  S.a = new Arena(S); S.pre = mirror(S); S.update = (dt, t) => { for (const [g, v, c] of S.torch) { g.material.opacity = .6 + .16 * Math.sin(t * 11 + v.x); if (Math.random() < dt * 9) S.a.fx.emit(V3(v.x + (Math.random() - .5) * .15, v.y + .1, v.z), V3(0, 1.1 + Math.random() * .6, 0), { life: .7, size: .5, col: c, grow: -.7, a: .8 }); } S.snow.u.o.value.set(0, 6, 0); S.a.update(dt, t); }; return S;
+}
+// 반들반들한 판에 말과 성이 거꾸로 비친다: 판 아래에서 올려다본 그림을 한 장 더 그린다
+function mirror(S) {
+  const rt = new THREE.WebGLRenderTarget(8, 8, { type: THREE.HalfFloatType, samples: 4 }), vc = new THREE.PerspectiveCamera(), pl = new THREE.Plane(), v4 = new THREE.Vector4(), q = new THREE.Vector4(), d = V3(), u = V3(), bias = new THREE.Matrix4().set(.5, 0, 0, .5, 0, .5, 0, .5, 0, 0, .5, .5, 0, 0, 0, 1); let n = 0; WOOD.tRf.value = rt.texture;
+  return (r, cam) => {
+    WOOD.kRf.value = app.q < 2 ? 1 : 0; if (app.q >= 2 || !n++) return; const W = Math.min(1600, r.domElement.width * (app.q ? .5 : .75) | 0), H = W * r.domElement.height / r.domElement.width | 0; if (rt.width !== W || rt.height !== H) rt.setSize(W, H);
+    cam.updateMatrixWorld(); vc.position.copy(cam.position).setY(2 * TOP - cam.position.y); cam.getWorldDirection(d); d.y *= -1; u.setFromMatrixColumn(cam.matrixWorld, 1); u.y *= -1; vc.up.copy(u); vc.lookAt(d.add(vc.position)); vc.near = cam.near; vc.far = cam.far; vc.updateMatrixWorld(); vc.projectionMatrix.copy(cam.projectionMatrix);
+    WOOD.mRf.value.copy(bias).multiply(vc.projectionMatrix).multiply(vc.matrixWorldInverse); pl.setFromNormalAndCoplanarPoint(V3(0, 1, 0), V3(0, TOP, 0)).applyMatrix4(vc.matrixWorldInverse); v4.set(pl.normal.x, pl.normal.y, pl.normal.z, pl.constant); const e = vc.projectionMatrix.elements; q.set((Math.sign(v4.x) + e[8]) / e[0], (Math.sign(v4.y) + e[9]) / e[5], -1, (1 + e[10]) / e[14]); v4.multiplyScalar(2 / v4.dot(q)); e[2] = v4.x; e[6] = v4.y; e[10] = v4.z + 1; e[14] = v4.w; vc.projectionMatrixInverse.copy(vc.projectionMatrix).invert();
+    const hide = [S.sky, S.bd, S.gr, S.forest.o, S.snow.o, S.a.marks, S.a.dg, S.a.cur, S.a.hv].filter(o => o.visible), au = r.shadowMap.autoUpdate, bg = S.scene.background; S.scene.background = null; hide.forEach(o => o.visible = false); WOOD.kRf.value = 0; WOOD.tRf.value = null; r.shadowMap.autoUpdate = false; r.setRenderTarget(rt); r.clear(); r.render(S.scene, vc); r.setRenderTarget(null); r.shadowMap.autoUpdate = au; S.scene.background = bg; hide.forEach(o => o.visible = true); WOOD.kRf.value = 1; WOOD.tRf.value = rt.texture;
+  };
 }
 const ringG = new THREE.RingGeometry(.36, .47, 40).rotateX(-Math.PI / 2), discG = new THREE.CircleGeometry(.2, 30).rotateX(-Math.PI / 2), sqG = new THREE.PlaneGeometry(.94, .94).rotateX(-Math.PI / 2), waveG = new THREE.RingGeometry(.82, 1, 48).rotateX(-Math.PI / 2);
 const bm = (c, o, add = true) => new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: o, depthWrite: false, blending: add ? THREE.AdditiveBlending : THREE.NormalBlending, polygonOffset: true, polygonOffsetFactor: -2 });

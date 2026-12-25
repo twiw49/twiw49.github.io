@@ -19,7 +19,7 @@ export const ui = L => { for (const k of ['bHome', 'bPar', 'bHint', 'bUndo', 'bW
 export function flash(t) { const e = $('#flash'); e.textContent = t; e.classList.remove('on'); void e.offsetWidth; e.classList.add('on'); }
 export function turn(c, t) { const e = $('#turn'); e.hidden = false; e.classList.toggle('d', !!c); e.querySelector('span').textContent = t; }
 // ---- 저장 (이 기기 안에만) ----
-const KEY = 'yunwoo-santa-chess'; const D = { done: [], star: 0, wins: 0, seen: 0, bye: 0, wood: 0, game: null, free: 0, dojo: null, dojoSeen: 0, doctor: 0, secret: null }; export const save = { ...D };
-try { Object.assign(save, JSON.parse(localStorage.getItem(KEY) || '{}')); if (save.v !== 2) { save.v = 2; save.done = save.done.map(i => i >= 9 ? i + 1 : i); } } catch { } // 2판에서 체크메이트 도장이 열 번째로 들어왔다
+const KEY = 'yunwoo-santa-chess'; const D = { done: [], star: 0, wins: 0, seen: 0, bye: 0, wood: 0, game: null, free: 0, dojo: null, dojoSeen: 0, doctor: 0, secret: null, tactics: null, tacSeen: 0, v3: 1 }; export const save = { ...D };
+try { const o = localStorage.getItem(KEY); if (o) Object.assign(save, { v3: 0 }, JSON.parse(o)); else save.v = 2; if (save.v !== 2) { save.v = 2; save.done = save.done.map(i => i >= 9 ? i + 1 : i); } if (!save.v3) { save.v3 = 1; save.done = save.done.map(i => i >= 10 ? i + 1 : i); } } catch { } // 2판에서 체크메이트 도장이 열 번째로 들어왔다
 export const put = o => { Object.assign(save, o); try { localStorage.setItem(KEY, JSON.stringify(save)); } catch { } };
 export const reset = () => put({ ...D, done: [] });

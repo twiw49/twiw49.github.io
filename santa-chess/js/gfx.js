@@ -16,13 +16,14 @@ export const ease = {
 export const U = { rim: { value: new THREE.Color(0xa8c0ff) }, rimK: { value: .16 }, time: { value: 0 }, snow: { value: 0 } };
 
 // 재질 종류. 정점 속성 aM = (금속, 거칠기, 발광, 나뭇결 또는 -종류)
-export const KIND = { cloth: 1, fur: 2, skin: 3, leather: 4, stone: 5, snow: 6, bark: 7, wall: 8, hair: 9, knit: 10 };
+export const KIND = { cloth: 1, fur: 2, skin: 3, leather: 4, stone: 5, snow: 6, bark: 7, wall: 8, hair: 9, knit: 10, maple: 11, walnut: 12, turnM: 13, turnW: 14, frame: 15 };
+export const WOOD = { tW: { value: null }, tRf: { value: null }, mRf: { value: new THREE.Matrix4() }, kRf: { value: 0 } }; // 4K 나무결(R 단풍나무, G 호두나무, B 무늬목)과 체스판에 비친 그림
 export const NOISE = `float h3(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
 float fb(vec3 p){return n3(p)*.55+n3(p*2.1+7.)*.3+n3(p*4.3+3.)*.15;}`;
-export function patch(m, { rim = 1, snow = 0, lm = false } = {}) {
+export function patch(m, { rim = 1, snow = 0, lm = false, wood = false, board = false, paint = false } = {}) {
   m.onBeforeCompile = s => {
-    s.uniforms.uRim = U.rim; s.uniforms.uRimK = U.rimK; s.uniforms.uSnow = U.snow; m.userData.s = s; if (lm) { s.uniforms.uLM = m.userData.lm; s.uniforms.uLK = m.userData.lk; }
+    s.uniforms.uRim = U.rim; s.uniforms.uRimK = U.rimK; s.uniforms.uSnow = U.snow; m.userData.s = s; if (wood) Object.assign(s.uniforms, WOOD); if (lm) { s.uniforms.uLM = m.userData.lm; s.uniforms.uLK = m.userData.lk; }
     s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\nattribute vec4 aM;varying vec4 vM;varying vec3 vO,vWN,vWQ;${lm ? 'attribute vec2 aL;varying vec2 vL;' : ''}`)
       .replace('#include <begin_vertex>', `#include <begin_vertex>\nvM=aM;vO=position;vec4 wq=vec4(position,1.);vec3 wn=normal;
 #ifdef USE_INSTANCING
@@ -31,6 +32,8 @@ wq=instanceMatrix*wq;wn=mat3(instanceMatrix)*wn;
 vWQ=(modelMatrix*wq).xyz;vWN=mat3(modelMatrix)*wn;${lm ? 'vL=aL;' : ''}`);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
 varying vec4 vM;varying vec3 vO,vWN,vWQ;uniform vec3 uRim;uniform float uRimK,uSnow;${lm ? 'uniform sampler2D uLM;uniform float uLK;varying vec2 vL;' : ''}
+${wood ? `uniform sampler2D tW;uniform sampler2D tRf;uniform mat4 mRf;uniform float kRf;
+vec3 gr(vec2 u,vec2 a,vec2 b){return textureGrad(tW,u,a,b).rgb;}` : ''}
 ${NOISE}
 vec3 bmp(vec3 P,vec3 N,float h,float k){vec3 a=dFdx(P),b=dFdy(P);vec3 r1=cross(b,N),r2=cross(N,a);float d=dot(a,r1);vec3 g=sign(d)*(dFdx(h)*r1+dFdy(h)*r2);return normalize(max(abs(d),1e-9)*N-k*g);}`)
       .replace('#include <color_fragment>', `#include <color_fragment>
@@ -48,8 +51,14 @@ else if(kd==7.){float a=n3(vO*vec3(2.2,9.,9.)),b=n3(vO*vec3(7.,46.,46.)),c=smoot
 else if(kd==8.){float a=fb(vO*1.1),b=fb(vO*14.);diffuseColor.rgb*=.9+.14*a+.06*b;kH=b*.006*FD(16.);}
 else if(kd==9.){float a=n3(vO*vec3(60.,5.,60.))*FD(60.),b=n3(vO*vec3(16.,2.5,16.));diffuseColor.rgb*=.6+.5*a+.4*b;kH=(a*.012+b*.03);kR=-.12*a;}
 else if(kd==10.){vec3 q=vO*vec3(22.);float b=abs(sin(q.x+q.z+sin(q.y*2.)*.7))*abs(sin(q.y*2.));diffuseColor.rgb*=.72+.42*b*FD(22.)+.1*fb(vO*3.);kH=b*.012*FD(22.);kSh=.5;}
-else if(vM.x>.5){float a=fb(vO*3.),b=n3(vO*vec3(8.,130.,8.));kR=.16*(a-.35)+.06*b*FD(130.);diffuseColor.rgb*=.9+.18*a;kH=a*.004;}
-else{float a=fb(vO*2.3);diffuseColor.rgb*=.93+.13*a;kR=.12*(a-.45);}
+${wood ? `else if(kd==11.||kd==12.){vec2 c=floor(vO.xz+4.),q=fract(vO.xz)-.5;float a=h3(vec3(c,3.1)),b=h3(vec3(c.yx,7.7));if(b>.5)q=-q;vec2 of=vec2(a,h3(vec3(c,9.3)));vec2 dx=dFdx(vO.xz),dy=dFdy(vO.xz);vec3 t=gr(q*.21+of,dx*.21,dy*.21),f=gr(q.xy*.9+of.yx,dx*.9,dy*.9);float g=kd==11.?t.r:t.g,h=kd==11.?f.r:f.g;
+diffuseColor.rgb*=clamp(1.+(g-.5)*(kd==11.?.95:1.7)+(h-.5)*.34,.25,1.9)*(.93+.14*b);diffuseColor.rgb*=mix(vec3(1.05,.97,.88),vec3(1.),smoothstep(.2,.6,g));kH=((g-.5)*(kd==11.?.003:.0018)+(h-.5)*.0009);kR=(.5-g)*.16;float ed=max(abs(q.x),abs(q.y));diffuseColor.rgb*=1.-.35*smoothstep(.475,.495,ed);}
+else if(kd==13.||kd==14.){vec3 p=vO;float w=smoothstep(.38,.62,p.x*p.x/(p.x*p.x+p.z*p.z+1e-5));vec2 u1=vec2(p.y*.3+.13,p.x*.42+.31),u2=vec2(p.y*.3+.57,p.z*.42+.77);vec3 t=mix(gr(u1,dFdx(u1),dFdy(u1)),gr(u2,dFdx(u2),dFdy(u2)),w);u1*=4.;u2*=4.;vec3 f=mix(gr(u1,dFdx(u1),dFdy(u1)),gr(u2,dFdx(u2),dFdy(u2)),w);float g=kd==13.?mix(t.r,t.b,.35):mix(t.g,t.b,.4),h=kd==13.?f.r:f.g;diffuseColor.rgb*=clamp(1.+(g-.5)*(kd==13.?1.15:1.7)+(h-.5)*.4,.25,1.9);kH=(g-.5)*.003+(h-.5)*.001;kR=(.5-g)*.14;}
+else if(kd==15.){vec2 u=abs(vO.x)>abs(vO.z)?vO.zx:vO.xz;u=u*vec2(.16,.34)+vec2(vO.y*.05,vO.y*.3);vec3 t=gr(u,dFdx(u),dFdy(u)),f=gr(u*4.,dFdx(u)*4.,dFdy(u)*4.);float g=mix(t.b,t.g,.35);diffuseColor.rgb*=clamp(1.+(g-.5)*1.7+(f.g-.5)*.35,.25,1.9);kH=(g-.5)*.004;kR=(.5-g)*.15;}
+` : ''}else if(vM.x>.5){float a=fb(vO*3.),b=n3(vO*vec3(8.,130.,8.));kR=.16*(a-.35)+.06*b*FD(130.);diffuseColor.rgb*=.9+.18*a;kH=a*.004;}
+${paint ? `else if(vM.z<.5){float a=fb(vO*2.3);vec3 e=vec3(abs(vO.x),abs(fract(vO.y*5.2+.31)-.5)/5.2,abs(vO.z));float w=.0032,px=max(pw*.8,.0004);float s=1.-smoothstep(w-px,w+px,min(e.y,min(e.x,e.z)));vec2 an=vec2(fract((atan(vO.x,vO.z)/6.28318)*18.)-.5,0.);float rr=length(vO.xz),rv=length(vec2(an.x/18.*6.28318*rr,e.y-.017));float r=1.-smoothstep(.0062-px,.0062+px,rv);r*=step(.06,rr)*FD(30.);s*=clamp(1.3-pw*70.,.0,1.);
+diffuseColor.rgb*=(.95+.1*a)*(1.-.62*s)*(1.-.28*r);kH=-s*.003+r*.0022;kR=.05*(a-.45)+.3*s-.1*r;}
+` : ''}else{float a=fb(vO*2.3);diffuseColor.rgb*=.93+.13*a;kR=.12*(a-.45);}
 if(uSnow>0.&&vM.z<.5&&!(vM.w<-7.5&&vM.w>-8.5)&&${snow.toFixed(2)}>0.){float up=normalize(vWN).y;float e=fb(vWQ*1.6)*.75+n3(vWQ*7.)*.22;float s=smoothstep(.0,.16,up-1.06+${snow.toFixed(2)}*uSnow+(e-.5)*.7);sn=max(sn,s);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.80,.86,.97)*(.88+.16*e),s);kH=mix(kH,e*.05+s*.05,s);}`)
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=mix(clamp(vM.y+kR,.12,1.),.82,sn);')
       .replace('#include <metalnessmap_fragment>', 'float metalnessFactor=vM.x*(1.-sn);')
@@ -63,17 +72,21 @@ if(sn>.2){vec3 g=floor(vWQ*38.);float r=h3(g);vec3 gl=normalize(vec3(h3(g+3.1),h
 if(kSh>0.)reflectedLight.directDiffuse+=(diffuseColor.rgb*.8+.12)*kSh*pow(1.-nv,2.6)*am;
 if(kd==3.){float w=pow(1.-nv,1.8);reflectedLight.directDiffuse+=diffuseColor.rgb*vec3(.55,.13,.07)*w*am*.55;reflectedLight.directDiffuse*=vec3(1.04,.99,.97);}
 if(sn>0.)reflectedLight.indirectDiffuse*=mix(vec3(1.),vec3(.84,.97,1.18),sn);}`);
-    s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', 'outgoingLight=min(outgoingLight,vec3(60.));if(!(outgoingLight.x+outgoingLight.y+outgoingLight.z<200.))outgoingLight=vec3(0.);\n#include <opaque_fragment>');
+    s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', (board ? 'if(kRf>0.&&vWN.y>.6){vec4 rp=mRf*vec4(vWQ,1.);vec2 ru=rp.xy/rp.w+(normal.xy-vNormal.xy)*.03;vec2 tx=1.4/vec2(textureSize(tRf,0));vec3 rc=texture2D(tRf,ru).rgb*.36+(texture2D(tRf,ru+tx).rgb+texture2D(tRf,ru-tx).rgb+texture2D(tRf,ru+vec2(tx.x,-tx.y)).rgb+texture2D(tRf,ru+vec2(-tx.x,tx.y)).rgb)*.16;float fv=pow(1.-clamp(dot(normalize(vNormal),normalize(vViewPosition)),0.,1.),4.);outgoingLight+=min(rc,vec3(4.))*kRf*(.11+.7*fv);}' : '') + 'outgoingLight=min(outgoingLight,vec3(60.));if(!(outgoingLight.x+outgoingLight.y+outgoingLight.z<200.))outgoingLight=vec3(0.);\n#include <opaque_fragment>');
     if (lm) { // 미리 계산한 실내 빛: 점광원은 빼고 구운 빛을 더한다
       s.fragmentShader = s.fragmentShader.replace('#include <lights_fragment_begin>', THREE.ShaderChunk.lights_fragment_begin.replace('( NUM_POINT_LIGHTS > 0 )', '( 0 > 1 )').replace('#if defined( RE_IndirectDiffuse )', '#if defined( RE_IndirectDiffuse )\n').replace('vec3 irradiance = getAmbientLightIrradiance( ambientLightColor );', 'vec3 lt=texture2D(uLM,vL).rgb;vec3 irradiance=lt*lt*uLK;').replace(/irradiance \+= getHemisphereLightIrradiance[^;]*;/, ''));
     }
   };
-  m.customProgramCacheKey = () => 'pt' + rim + '_' + snow + lm; return m;
+  m.customProgramCacheKey = () => 'pt' + rim + '_' + snow + lm + wood + board + paint; return m;
 }
 const SM = (o = {}) => new THREE.MeshStandardMaterial({ vertexColors: true, ...o });
 export const MAT = patch(SM());
 export const MATS = patch(SM(), { snow: .42 }); // 바깥에 있는 사람과 썰매: 살짝 앉은 눈
 export const MATR = patch(SM(), { rim: .12, snow: 1 }); // 방/배경용
+const PM = (o = {}) => new THREE.MeshPhysicalMaterial({ vertexColors: true, ...o });
+export const MATW = patch(PM({ clearcoat: .55, clearcoatRoughness: .16 }), { rim: .6, wood: true }); // 체스 말: 광택을 입힌 진짜 나무결
+export const MATT = patch(PM({ clearcoat: .8, clearcoatRoughness: .07 }), { paint: true }); // 로봇: 자동차처럼 반짝이는 도장
+export const MATB = patch(SM(), { rim: .1, wood: true, board: true }); // 체스판: 옻칠 위에 말이 비친다
 export const MATG = patch(SM({ transparent: true, opacity: .4, depthWrite: false }));
 export const lightmapped = (tex, k) => { const m = SM(); m.userData.lm = { value: tex }; m.userData.lk = { value: k }; return patch(m, { rim: .05, lm: true }); };
 

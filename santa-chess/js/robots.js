@@ -1,6 +1,10 @@
-import { THREE, V3, G, Part, MAT, MODELS, grp, damp, ease, clamp, glow, shape, lerp } from './gfx.js';
+import { THREE, V3, G as G0, Part, MAT, MATW, MATT, MODELS, grp, damp, ease, clamp, glow, shape, lerp } from './gfx.js';
 import { P, N, B, R, Q, K, type, color } from './chess.js';
 
+// 초고화질: 곡면을 촘촘하게 나누고, 깎은 윤곽선을 부드럽게 다듬는다
+const n2 = (n, k = 1.5) => n > 8 ? Math.round(n * k) : n;
+const round = (P, it = 1) => { for (let k = 0; k < it; k++) { const o = [P[0]]; for (let i = 0; i < P.length - 1; i++) { const a = P[i], b = P[i + 1], L = Math.hypot(a[0] - b[0], a[1] - b[1]), t = Math.min(.25, .012 / (L + 1e-6)), m = (u) => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u]; if (L < 1e-5) continue; if (i) o.push(m(t)); if (i < P.length - 2) o.push(m(1 - t)); } o.push(P.at(-1)); P = o; } return P; };
+const G = { ...G0, box: (x, y, z, r, s = 2) => G0.box(x, y, z, r, s + 1), sph: (r, w = 20, h = 14, ...a) => G0.sph(r, n2(w), n2(h), ...a), cyl: (a, b, h, n = 24, ...r) => G0.cyl(a, b, h, n2(n, 1.9), ...r), tor: (R, r, a = 10, b = 32, ...c) => G0.tor(R, r, a, n2(b, 1.9), ...c), cap: (r, h, a = 6, b = 14) => G0.cap(r, h, a + 1, n2(b)), lathe: (p, n = 36) => G0.lathe(round(p), n2(n, 1.8)), ext: (s, d, b, g = 2) => G0.ext(s, d, b, g + 2) };
 export const TEAM = [
   { a: '#fbeccb', b: '#2f74d8', d: '#6a4a34', g: '#f5b92e', eye: '#3fd8ff', wood: '#e0b06a', glow: 0x4fdcff, name: '밝은 편' },
   { a: '#5e3a2b', b: '#a3202c', d: '#1d1312', g: '#c9803e', eye: '#ff4a2a', wood: '#6a3820', glow: 0xff5a30, name: '어두운 편' },
@@ -17,7 +21,7 @@ const PROF = {
 const cacheW = {};
 export function woodGeo(t, c) {
   const k = t + '_' + c; if (cacheW[k]) return cacheW[k];
-  const p = new Part(), T = TEAM[c], col = T.wood, o = { q: .38, w: 1 }, s = t === P ? .86 : t === K || t === Q ? 1.05 : 1;
+  const p = new Part(), T = TEAM[c], col = T.wood, o = { q: .36, k: c ? 'turnW' : 'turnM' }, s = t === P ? .86 : t === K || t === Q ? 1.05 : 1;
   const body = t === N ? [[.2, .24], [.21, .27], [0, .27]] : PROF[t]; p.add(G.lathe([...PROF.base(s), ...body], 36), col, o);
   p.add(G.cyl(.32 * s, .32 * s, .02, 28), '#2f6b4a', { p: [0, -.004, 0], q: 1 });
   if (t === R) for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; p.add(G.box(.13, .11, .075, .015), col, { p: [Math.sin(a) * .19, .97, Math.cos(a) * .19], r: [0, a, 0], ...o }); }
@@ -33,7 +37,7 @@ function build(t, c) {
   const T = TEAM[c], A = { m: .25, q: .32 }, D = { m: .6, q: .4 }, Y = { m: .9, q: .22 }, E = { e: 2.6, q: .4 };
   const parts = {}, mk = (n, x, y, z) => (parts[n] = { p: new Part(), at: [x, y, z] }).p;
   const S = { [P]: .88, [N]: 1, [B]: 1, [R]: 1, [Q]: 1.03, [K]: 1.06 }[t];
-  const base = mk('base', 0, 0, 0); base.add(G.lathe([[0, 0], [.33 * S, 0], [.345 * S, .03], [.345 * S, .075], [.31 * S, .11], [0, .11]], 32), T.wood, { q: .4, w: 1 }); base.add(G.tor(.3 * S, .014, 6, 32), T.eye, { p: [0, .112, 0], r: [Math.PI / 2, 0, 0], e: 1.8 });
+  const base = mk('base', 0, 0, 0); base.add(G.lathe([[0, 0], [.33 * S, 0], [.345 * S, .03], [.345 * S, .075], [.31 * S, .11], [0, .11]], 32), T.wood, { q: .36, k: c ? 'turnW' : 'turnM' }); base.add(G.tor(.3 * S, .014, 6, 32), T.eye, { p: [0, .112, 0], r: [Math.PI / 2, 0, 0], e: 1.8 });
   const legs = (p, y, w, h, r) => { p.mir(G.box(w, h, w * 1.1, .03), T.a, { p: [r, y + h / 2 + .06, .0], ...A }); p.mir(G.box(w * 1.15, .09, w * 1.7, .03), T.b, { p: [r, y + .05, .035], ...A }); p.mir(G.sph(w * .5, 12, 8), T.d, { p: [r, y + h + .06, 0], ...D }); };
   const eyes = (p, x, y, z, w = .05, h = .06) => p.mir(G.cap(w * .5, h * .4, 4, 10), T.eye, { p: [x, y, z], ...E });
   if (t === P) {
@@ -80,9 +84,9 @@ function build(t, c) {
 export class Robot {
   constructor(code, wood = false) {
     this.code = code; this.t = type(code); this.c = color(code); this.root = new THREE.Group(); this.T = Math.random() * 9; this.act = null; this.k = 1; // k: 1 로봇, 0 나무
-    this.w = new THREE.Mesh(woodGeo(this.t, this.c), MAT); this.w.castShadow = this.w.receiveShadow = true; this.root.add(this.w);
-    this.r = grp(this.root); this.p = {}; const G0 = build(this.t, this.c);
-    for (const n in G0) { const g = grp(this.r, ...G0[n].at), m = new THREE.Mesh(G0[n].g, MAT); m.castShadow = true; m.receiveShadow = n === 'base'; g.add(m); this.p[n] = g; g.userData.at = V3(...G0[n].at); }
+    this.w = new THREE.Mesh(woodGeo(this.t, this.c), MATW); this.w.castShadow = this.w.receiveShadow = true; this.root.add(this.w);
+    this.r = grp(this.root); this.p = {}; const B0 = build(this.t, this.c);
+    for (const n in B0) { const g = grp(this.r, ...B0[n].at), m = new THREE.Mesh(B0[n].g, n === 'base' ? MATW : MATT); m.castShadow = true; m.receiveShadow = n === 'base'; g.add(m); this.p[n] = g; g.userData.at = V3(...B0[n].at); }
     this.root.rotation.y = this.c ? 0 : Math.PI; this.mode(wood ? 0 : 1); this.happy = 0; this.run = 0;
   }
   mode(k) { this.k = k; this.w.visible = k < .02; this.r.visible = !this.w.visible; if (this.r.visible) this.fold(k); else this.w.scale.setScalar(1); return this; }
